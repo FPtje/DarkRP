@@ -392,7 +392,7 @@ end
 local function SwitchJob(ply) --Idea by Godness.
     if not GAMEMODE.Config.allowjobswitch then return "" end
 
-    if ply.RequestedJobSwitch then return end
+    if IsValid(ply.RequestedJobSwitch) then return end
 
     local eyetrace = ply:GetEyeTrace()
     local ent = eyetrace.Entity
@@ -416,7 +416,7 @@ local function SwitchJob(ply) --Idea by Godness.
         return ""
     end
 
-    ply.RequestedJobSwitch = true
+    ply.RequestedJobSwitch = ent
     DarkRP.createQuestion(DarkRP.getPhrase("job_switch_question", ply:Nick()), "switchjob" .. tostring(ply:EntIndex()), ent, 30, ExecSwitchJob, ply, ent)
     DarkRP.notify(ply, 0, 4, DarkRP.getPhrase("job_switch_requested"))
 

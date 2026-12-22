@@ -204,6 +204,8 @@ DarkRP.defineChatCommand("unlockdown", DarkRP.unLockdown)
  License
  ---------------------------------------------------------]]
 local function GrantLicense(answer, Ent, Initiator, Target)
+    if not IsValid(Initiator) then return end
+
     Initiator.LicenseRequested = nil
     if tobool(answer) then
         DarkRP.notify(Initiator, 0, 4, DarkRP.getPhrase("gunlicense_granted", Target:Nick(), Initiator:Nick()))
@@ -215,7 +217,7 @@ local function GrantLicense(answer, Ent, Initiator, Target)
 end
 
 local function RequestLicense(ply)
-    if ply:getDarkRPVar("HasGunlicense") or ply.LicenseRequested then
+    if ply:getDarkRPVar("HasGunlicense") or IsValid(ply.LicenseRequested) then
         DarkRP.notify(ply, 1, 4, DarkRP.getPhrase("unable", "/requestlicense", ""))
         return ""
     end
@@ -289,7 +291,7 @@ local function RequestLicense(ply)
         return ""
     end
 
-    ply.LicenseRequested = true
+    ply.LicenseRequested = LookingAt
     DarkRP.notify(ply, 3, 4, DarkRP.getPhrase("gunlicense_requested", ply:Nick(), LookingAt:Nick()))
     DarkRP.createQuestion(DarkRP.getPhrase("gunlicense_question_text", ply:Nick()), "Gunlicense" .. ply:EntIndex(), LookingAt, 20, GrantLicense, ply, LookingAt)
     return ""
